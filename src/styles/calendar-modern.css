@@ -1,0 +1,125 @@
+/* 1. Contenedor Principal */
+.rbc-calendar {
+  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  border: none !important;
+  height: 100% !important; /* Mantiene el tamaño dentro de tu Paper blanco */
+}
+
+/* 2. Ocultar la etiqueta de hora duplicada que viene por defecto */
+.rbc-event-label { 
+  display: none !important; 
+}
+
+/* 3. Diseño del recuadro principal (Bordes suaves y sombra) */
+.rbc-time-view {
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+  overflow: hidden; /* Evita que las líneas internas se salgan del borde curvo */
+}
+
+/* 4. Estilos de las citas (Bloques dinámicos) */
+.rbc-event {
+  border-radius: 8px !important;
+  /* ELIMINAMOS EL background-color CON !important DE AQUÍ PARA QUE JS TENGA EL CONTROL */
+  border: none !important;
+  padding: 4px 8px !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15) !important;
+  
+  /* En lugar de cambiar el color, usamos "filter" para oscurecer la cita al pasar el mouse */
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.rbc-event:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+  filter: brightness(0.85); /* <-- MAGIA: Oscurece el color dinámico actual un 15% */
+}
+
+/* 5. Barra superior de controles (Botones y fecha) */
+.rbc-toolbar { 
+  display: flex !important; 
+  justify-content: space-between !important; 
+  align-items: center !important; 
+  margin-bottom: 16px !important; 
+  flex-wrap: wrap; 
+  gap: 10px; 
+}
+
+.rbc-toolbar .rbc-toolbar-label { 
+  font-weight: bold !important; 
+  font-size: 1.2rem !important; 
+  text-transform: capitalize !important; 
+  color: #333; 
+}
+
+.rbc-toolbar button { 
+  color: #1976d2 !important; 
+  border: 1px solid #1976d2 !important; 
+  border-radius: 6px !important; 
+  padding: 6px 14px !important; 
+  margin: 0 4px !important; 
+  background-color: transparent !important; 
+  cursor: pointer !important; 
+  transition: all 0.2s ease !important; 
+  font-weight: 500 !important; 
+}
+
+.rbc-toolbar button:hover { 
+  background-color: #e3f2fd !important; 
+}
+
+.rbc-toolbar button.rbc-active { 
+  background-color: #1976d2 !important; 
+  color: white !important; 
+}
+
+/* 6. Diseño de las cabeceras (Los nombres de los doctores) */
+.rbc-time-header {
+  display: flex !important;
+}
+
+.rbc-time-header-content {
+  flex: 1 1 0% !important;
+  display: flex !important;
+  border-left: 1px solid #e0e0e0 !important; /* Línea que separa la hora de los doctores */
+}
+
+.rbc-time-header-content > .rbc-row {
+  width: 100% !important;
+  display: flex !important;
+}
+
+.rbc-header { 
+  flex: 1 1 0% !important; /* Obliga a la cabecera a tener el mismo ancho que su columna */
+  padding: 12px 8px !important; 
+  font-weight: 600 !important; 
+  color: #5f6368; 
+  border-bottom: 1px solid #e0e0e0 !important; 
+  text-align: center !important;
+  
+  /* Truco para nombres largos: Los corta con "..." en lugar de desbordarse */
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Línea separadora entre el Doctor 1 y el Doctor 2 */
+.rbc-header + .rbc-header {
+  border-left: 1px solid #e0e0e0 !important;
+}
+
+/* 7. Colorear sutilmente la columna del día actual */
+.rbc-today { 
+  background-color: #f8fbff !important; 
+}
+
+/* 8. Eliminar la fila de "Todo el día" y la fecha secundaria que estorban bajo los doctores */
+.rbc-allday-cell {
+  display: none !important;
+}
+
+.rbc-time-header-content > .rbc-row:nth-child(2) {
+  display: none !important;
+}
