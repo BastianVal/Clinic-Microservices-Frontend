@@ -33,9 +33,6 @@ export default function DoctorDashboard() {
   const [events, setEvents] = useState([]);
   const [currentDate, setCurrentDate] = useState(new Date());
 
-  const [, setIsDetailsModalOpen] = useState(false);
-  const [, setSelectedAppointment] = useState(null);
-
   // Recuperamos el profileId que guardamos al iniciar sesión
   // Si usas localStorage, sería algo así:
   const profileId = localStorage.getItem('profile_id');
@@ -87,26 +84,6 @@ export default function DoctorDashboard() {
     }
   };
 
-  const handleSelectEvent = (event) => {
-    console.log("El doctor hizo clic en la cita:", event);
-    // Aquí podríamos abrir un modal de "Ver Detalles del Paciente" o "Iniciar Consulta"
-    setSelectedAppointment(event.resource); 
-    setIsDetailsModalOpen(true);
-  };
-
-  // NUEVO: Función para recargar después de editar/eliminar
-  // Reserved for the appointment details modal when it is enabled.
-  // eslint-disable-next-line no-unused-vars
-  const handleRefreshAfterUpdate = () => {
-    // Vaciamos la caché para obligar al sistema a ir a la Base de Datos
-    eventsCache.current = {}; 
-    setIsDetailsModalOpen(false); // Cerramos el modal
-    
-    // Llamamos a la función de búsqueda que ya tienes 
-    // (fetchAppointments en Coordinador o fetchMyAppointments en Doctor)
-    fetchMyAppointments(); 
-  };
-
   const minTime = new Date();
   minTime.setHours(7, 0, 0, 0);
 
@@ -146,7 +123,6 @@ export default function DoctorDashboard() {
           min={minTime}
           max={maxTime}
           style={{ flexGrow: 1 }}
-          onSelectEvent={handleSelectEvent}
           // ¡Ojo! Aquí omitimos la propiedad 'resources' intencionalmente
           date={currentDate}
           onNavigate={(date) => setCurrentDate(date)}

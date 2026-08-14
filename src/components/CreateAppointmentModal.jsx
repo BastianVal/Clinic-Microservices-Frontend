@@ -26,7 +26,7 @@ export default function CreateAppointmentModal({ open, onClose, onAppointmentCre
       fetchCatalogs();
       // Reseteamos el formulario cada vez que se abre
       const formattedDate = format(date, 'yyyy-MM-dd');
-      setFormData({ patientId: '', doctorId: '', roomId: '', dateTime: `${formattedDate}T07:00` });//AQUIIIIIIIIIIIIIIIIIII
+      setFormData({ patientId: '', doctorId: '', roomId: '', dateTime: `${formattedDate}T07:00` });
       setError('');
     }
   }, [open, date]);

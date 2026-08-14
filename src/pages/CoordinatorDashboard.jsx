@@ -6,8 +6,8 @@ import { es } from 'date-fns/locale';
 import api from '../services/api';
 import CreateAppointmentModal from '../components/CreateAppointmentModal';
 import AppointmentDetailsModal from '../components/AppointmentDetailsModal';
-import 'react-big-calendar/lib/css/react-big-calendar.css'; // <-- ¡LOS HUESOS DEL CALENDARIO!
-import '../styles/calendar-modern.css'; // <-- NUESTRO MAQUILLAJE
+import 'react-big-calendar/lib/css/react-big-calendar.css';
+import '../styles/calendar-modern.css';
 
 
 const locales = { 'es': es };

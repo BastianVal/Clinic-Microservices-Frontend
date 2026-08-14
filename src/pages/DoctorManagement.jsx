@@ -2,16 +2,13 @@ import { useState } from 'react';
 import { Box, Typography, Paper, Button, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, CircularProgress } from '@mui/material';
 import api from '../services/api';
 import DoctorModal from '../components/DoctorModal';
-import ConfirmDeleteModal from '../components/ConfirmDeleteModal'; // ¡Reciclando ando!
+import ConfirmDeleteModal from '../components/ConfirmDeleteModal';
 import ConfirmActivateModal from '../components/ConfirmActivateModal'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 
-// ... otros imports
 import { useNavigate } from 'react-router-dom';
 
 export default function DoctorManagement() {
-  // const [doctors, setDoctors] = useState([]);
-
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedDoctor, setSelectedDoctor] = useState(null);
 
@@ -22,13 +19,7 @@ export default function DoctorManagement() {
   const [doctorToActivate, setDoctorToActivate] = useState(null);
 
   const navigate = useNavigate();
-  // ... estados y funciones anteriores
-
-  const queryClient = useQueryClient(); // Herramienta para manipular la caché
-
-  // useEffect(() => {
-  //   fetchDoctors();
-  // }, []);
+  const queryClient = useQueryClient();
 
   // 1. LA MAGIA DE LECTURA (GET): Reemplaza al useEffect y al estado manual
   const { data: doctors = [], isLoading } = useQuery({
@@ -73,16 +64,6 @@ export default function DoctorManagement() {
     }
   });
 
-  // const fetchDoctors = async () => {
-  //   try {
-  //     const response = await api.get('/doctor');//MODIFIEEEEEEED
-  //     const dataArray = Array.isArray(response.data) ? response.data : (response.data.content || []);
-  //     setDoctors(dataArray);
-  //   } catch (error) {
-  //     console.error("Error cargando doctores:", error);
-  //   }
-  // };
-
   const handleOpenCreate = () => {
     setSelectedDoctor(null);
     navigate('/register/doctor');
@@ -108,37 +89,10 @@ export default function DoctorManagement() {
     deleteDoctorMutation.mutate(doctorToDelete.appUserId);
   }; 
 
-  // const confirmDelete = async () => {
-  //   if (!doctorToDelete) return;
-  //   try {
-  //     await api.post(`/account/deactivate/${doctorToDelete.appUserId}`);//MODIFIEEEEEEEEEEEEEEED
-  //     fetchDoctors();
-  //     setIsDeleteModalOpen(false);
-  //     setDoctorToDelete(null);
-  //   } catch (error) {
-  //     console.error("Error al eliminar:", error);
-  //     alert("No se pudo eliminar al doctor. Es posible que tenga citas asignadas.");
-  //   }
-  // };
-
   const confirmActivate = async () => {
     if (!doctorToActivate) return;
     activateDoctorMutation.mutate(doctorToActivate.appUserId);
   };
-
-  // const confirmActivate = async () => {
-  //   if (!doctorToActivate) return;
-  //   try {
-  //     await api.post(`/account/activate/${doctorToActivate.appUserId}`);//MODIFIEEEEEEEEEEEEEEED
-  //     fetchDoctors();
-  //     setIsActivateModalOpen(false);
-  //     setDoctorToActivate(null);
-  //   } catch (error) {
-  //     console.error("Error al habilitar:", error);
-  //     alert("No se pudo habilitar al doctor.");
-  //   }
-  // };
-
 
   return (
     <Box sx={{ p: 3, backgroundColor: '#f5f5f5', minHeight: '100vh' }}>
@@ -202,7 +156,6 @@ export default function DoctorManagement() {
         onClose={() => setIsModalOpen(false)}
         doctor={selectedDoctor}
         onRefresh={() => queryClient.invalidateQueries({ queryKey: ['doctors'] })} />
-      {/* onRefresh={fetchDoctors} /> */}
 
       <ConfirmDeleteModal
         open={isDeleteModalOpen}
