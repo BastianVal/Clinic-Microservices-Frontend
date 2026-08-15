@@ -10,6 +10,7 @@ export default function PatientManagement() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedPatient, setSelectedPatient] = useState(null);
   const { user } = useContext(AuthContext)
+  const canManagePatients = user?.role === 'ROLE_COORDINATOR';
 
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [patientToDelete, setPatientToDelete] = useState(null);
@@ -69,7 +70,7 @@ export default function PatientManagement() {
       <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 3 }}>
         <Typography variant="h4" fontWeight="bold" color="primary">Gestión de Pacientes</Typography>
 
-        {user?.role !== 'ROLE_DOCTOR' &&
+        {canManagePatients &&
           <Button variant="contained" color="secondary" onClick={handleOpenCreate}>
             + Nuevo Paciente
           </Button>
@@ -84,13 +85,15 @@ export default function PatientManagement() {
               {/* <TableCell sx={{ fontWeight: 'bold' }}>ID</TableCell> */}
               <TableCell sx={{ fontWeight: 'bold' }}>Nombre</TableCell>
               <TableCell sx={{ fontWeight: 'bold' }}>Email</TableCell>
-              <TableCell sx={{ fontWeight: 'bold', textAlign: 'center' }}>Acciones</TableCell>
+              {canManagePatients && (
+                <TableCell sx={{ fontWeight: 'bold', textAlign: 'center' }}>Acciones</TableCell>
+              )}
             </TableRow>
           </TableHead>
           <TableBody>
             {isLoading
               ? <TableRow>
-                <TableCell colSpan={3} align="center" sx={{ py: 3 }}>
+                <TableCell colSpan={canManagePatients ? 3 : 2} align="center" sx={{ py: 3 }}>
                   <CircularProgress size={30} sx={{ color: '#64b5f6' }} />
                 </TableCell>
               </TableRow>
@@ -100,28 +103,30 @@ export default function PatientManagement() {
                     {/* <TableCell>{patient.id}</TableCell> */}
                     <TableCell>{patient.name}</TableCell>
                     <TableCell>{patient.email}</TableCell>
-                    <TableCell sx={{ textAlign: 'center' }}>
-                      <Button
-                        size="small"
-                        color="primary"
-                        onClick={() => handleOpenEdit(patient)}
-                        sx={{ mr: 1 }}
-                      >
-                        Editar
-                      </Button>
-                      <Button
-                        size="small"
-                        color="error"
-                        onClick={() => handleOpenDelete(patient)}
-                      >
-                        Eliminar
-                      </Button>
-                    </TableCell>
+                    {canManagePatients && (
+                      <TableCell sx={{ textAlign: 'center' }}>
+                        <Button
+                          size="small"
+                          color="primary"
+                          onClick={() => handleOpenEdit(patient)}
+                          sx={{ mr: 1 }}
+                        >
+                          Editar
+                        </Button>
+                        <Button
+                          size="small"
+                          color="error"
+                          onClick={() => handleOpenDelete(patient)}
+                        >
+                          Eliminar
+                        </Button>
+                      </TableCell>
+                    )}
                   </TableRow>
                 ))
               ) : (
                 <TableRow>
-                  <TableCell colSpan={4} align="center" sx={{ py: 3, color: 'text.secondary' }}>
+                  <TableCell colSpan={canManagePatients ? 3 : 2} align="center" sx={{ py: 3, color: 'text.secondary' }}>
                     No hay pacientes registrados aún.
                   </TableCell>
                 </TableRow>
@@ -130,29 +135,32 @@ export default function PatientManagement() {
         </Table>
       </TableContainer>
 
-      {/* Modal Reutilizable */}
-      <PatientModal
-        open={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        patient={selectedPatient}
-        onRefresh={() => queryClient.invalidateQueries({ queryKey: ['patients'] })}
-      />
+      {canManagePatients && (
+        <>
+          <PatientModal
+            open={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+            patient={selectedPatient}
+            onRefresh={() => queryClient.invalidateQueries({ queryKey: ['patients'] })}
+          />
 
-      <ConfirmDeleteModal
-        open={isDeleteModalOpen}
-        onClose={() => setIsDeleteModalOpen(false)}
-        onConfirm={confirmDelete}
-        title="Eliminar Paciente"
-        message={
-          <>
-            ¿Estás seguro de que deseas eliminar a
-            <br></br>
-            <strong>{patientToDelete?.name}</strong>?
-            <br></br>
-            Todos los datos asociados podrían verse afectados.
-          </>
-        }
-      />
+          <ConfirmDeleteModal
+            open={isDeleteModalOpen}
+            onClose={() => setIsDeleteModalOpen(false)}
+            onConfirm={confirmDelete}
+            title="Eliminar Paciente"
+            message={
+              <>
+                ¿Estás seguro de que deseas eliminar a
+                <br></br>
+                <strong>{patientToDelete?.name}</strong>?
+                <br></br>
+                Todos los datos asociados podrían verse afectados.
+              </>
+            }
+          />
+        </>
+      )}
     </Box>
   );
 }
