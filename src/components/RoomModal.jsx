@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Dialog, DialogTitle, DialogContent, DialogActions, Button, TextField, Box } from '@mui/material';
 import api from '../services/api';
+import { notify, notifyError } from '../services/notifications';
 
 export default function RoomModal({ open, onClose, room, onRefresh }) {
   const [formData, setFormData] = useState({
@@ -21,7 +22,7 @@ export default function RoomModal({ open, onClose, room, onRefresh }) {
 
   const handleSave = async () => {
     if (!formData.number) {
-      alert("Por favor, ingresa el identificador del consultorio.");
+      notify('Por favor, ingresa el identificador del consultorio.', 'warning');
       return;
     }
 
@@ -36,8 +37,7 @@ export default function RoomModal({ open, onClose, room, onRefresh }) {
       onRefresh(); 
       onClose();   
     } catch (error) {
-      console.error("Error al guardar el consultorio:", error);
-      alert("Hubo un error al guardar los datos.");
+      notifyError(error, 'Hubo un error al guardar los datos.');
     }
   };
 

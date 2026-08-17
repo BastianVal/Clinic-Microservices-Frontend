@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Box, Typography, Paper, Button, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, CircularProgress } from '@mui/material';
 import api from '../services/api';
+import { notifyError } from '../services/notifications';
 import DoctorModal from '../components/DoctorModal';
 import ConfirmDeleteModal from '../components/ConfirmDeleteModal';
 import ConfirmActivateModal from '../components/ConfirmActivateModal'
@@ -42,8 +43,7 @@ export default function DoctorManagement() {
       setDoctorToDelete(null);
     },
     onError: (error) => {
-      console.error("Error al eliminar:", error);
-      alert("No se pudo deshabilitar al doctor. Es posible que tenga citas asignadas.");
+      notifyError(error, 'No se pudo deshabilitar al doctor. Es posible que tenga citas asignadas.');
     }
   });
 
@@ -59,8 +59,7 @@ export default function DoctorManagement() {
       setDoctorToActivate(null);
     },
     onError: (error) => {
-      console.error("Error al activar:", error);
-      alert("No se pudo activar al doctor.");
+      notifyError(error, 'No se pudo activar al doctor.');
     }
   });
 

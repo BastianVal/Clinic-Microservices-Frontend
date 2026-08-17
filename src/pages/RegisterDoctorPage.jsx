@@ -23,8 +23,7 @@ export default function RegisterDoctorPage() {
                 // Ajusta esta ruta según el endpoint que devuelva la lista de especialidades
                 const response = await api.get('/specialty');
                 setSpecialties(response.data);
-            } catch (error) {
-                console.error("Error al cargar especialidades:", error);
+            } catch {
                 setStatus({ type: 'error', message: 'No se pudieron cargar las especialidades médicas.' });
             }
         };

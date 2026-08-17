@@ -42,8 +42,7 @@ export default function CreateAppointmentModal({ open, onClose, onAppointmentCre
       setDoctors(doctorsRes.data);
       setPatients(patientsRes.data);
       setRooms(roomsRes.data);
-    } catch (err) {
-      console.error("Error al cargar catálogos:", err);
+    } catch {
       setError("No se pudieron cargar las listas. Verifica tu conexión al servidor.");
     }
   };

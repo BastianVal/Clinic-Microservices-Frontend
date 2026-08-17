@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Dialog, DialogTitle, DialogContent, DialogActions, Button, Typography, TextField, MenuItem, Box, Grid } from '@mui/material';
 import { format } from 'date-fns';
 import api from '../services/api';
+import { notifyError } from '../services/notifications';
 
 export default function AppointmentDetailsModal({ open, onClose, appointment, onRefresh }) {
   const [isEditing, setIsEditing] = useState(false);
@@ -46,7 +47,7 @@ export default function AppointmentDetailsModal({ open, onClose, appointment, on
       setRooms(Array.isArray(roomsRes.data) ? roomsRes.data : (roomsRes.data.content || []));
       setPatients(Array.isArray(patientsRes.data) ? patientsRes.data : (patientsRes.data.content || []));
     } catch (error) {
-      console.error("Error descargando catálogos:", error);
+      notifyError(error, 'No se pudieron cargar los datos de la cita.');
     }
   };
 
@@ -65,8 +66,7 @@ export default function AppointmentDetailsModal({ open, onClose, appointment, on
       onRefresh(); 
       onClose();
     } catch (error) {
-      console.error("Error al actualizar la cita:", error);
-      alert("Hubo un error al actualizar la cita.");
+      notifyError(error, 'Hubo un error al actualizar la cita.');
     }
   };
 
@@ -78,8 +78,7 @@ export default function AppointmentDetailsModal({ open, onClose, appointment, on
       onRefresh();
       onClose();
     } catch (error) {
-      console.error("Error eliminando la cita:", error);
-      alert("Hubo un error al cancelar la cita.");
+      notifyError(error, 'Hubo un error al cancelar la cita.');
     }
   };
 

@@ -12,6 +12,7 @@ import CoordinatorManagement from './pages/CoordinatorManagement'
 import RoomManagement from './pages/RoomManagement'
 import SpecialtyManagement from './pages/SpecialtyManagement'
 import Sidebar from './components/Sidebar'
+import NotificationCenter from './components/NotificationCenter'
 import { Box } from '@mui/material';
 
 function MainLayout() {
@@ -35,6 +36,7 @@ function MainLayout() {
 function App() {
   return (
     <AuthProvider>
+      <NotificationCenter />
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<LoginPage />} />

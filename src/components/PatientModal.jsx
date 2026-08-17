@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Dialog, DialogTitle, DialogContent, DialogActions, Button, TextField, Box } from '@mui/material';
 import api from '../services/api';
+import { notify, notifyError } from '../services/notifications';
 
 export default function PatientModal({ open, onClose, patient, onRefresh }) {
   const [formData, setFormData] = useState({
@@ -25,7 +26,7 @@ export default function PatientModal({ open, onClose, patient, onRefresh }) {
   const handleSave = async () => {
     // Validación básica
     if (!formData.name || !formData.email) {
-      alert("Por favor, completa ambos campos.");
+      notify('Por favor, completa ambos campos.', 'warning');
       return;
     }
 
@@ -40,8 +41,7 @@ export default function PatientModal({ open, onClose, patient, onRefresh }) {
       onRefresh(); // Recargamos la tabla
       onClose();   // Cerramos el modal
     } catch (error) {
-      console.error("Error al guardar el paciente:", error);
-      alert("Hubo un error al guardar los datos.");
+      notifyError(error, 'Hubo un error al guardar los datos.');
     }
   };
 

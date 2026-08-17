@@ -4,6 +4,7 @@ import { Calendar, dateFnsLocalizer, Views } from 'react-big-calendar';
 import { format, parse, startOfWeek, getDay } from 'date-fns';
 import { es } from 'date-fns/locale';
 import api from '../services/api';
+import { notifyError } from '../services/notifications';
 import CreateAppointmentModal from '../components/CreateAppointmentModal';
 import AppointmentDetailsModal from '../components/AppointmentDetailsModal';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
@@ -78,7 +79,7 @@ export default function CoordinatorDashboard() {
       const dataArray = Array.isArray(response.data) ? response.data : (response.data.content || []);
       setDoctors(dataArray);
     } catch (error) {
-      console.error("Error cargando doctores:", error);
+      notifyError(error, 'No se pudieron cargar los doctores.');
     }
   };
 
@@ -119,7 +120,7 @@ export default function CoordinatorDashboard() {
       setEvents(formattedEvents);
 
     } catch (error) {
-      console.error("Error cargando citas:", error);
+      notifyError(error, 'No se pudieron cargar las citas.');
     }
   };
 

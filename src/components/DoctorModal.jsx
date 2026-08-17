@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Dialog, DialogTitle, DialogContent, DialogActions, Button, TextField, Box, MenuItem } from '@mui/material';
 import api from '../services/api';
+import { notify, notifyError } from '../services/notifications';
 
 export default function DoctorModal({ open, onClose, doctor, onRefresh }) {
   const [specialties, setSpecialties] = useState([]);
@@ -25,7 +26,7 @@ export default function DoctorModal({ open, onClose, doctor, onRefresh }) {
       const dataArray = Array.isArray(response.data) ? response.data : (response.data.content || []);
       setSpecialties(dataArray);
     } catch (error) {
-      console.error("Error cargando especialidades:", error);
+      notifyError(error, 'No se pudieron cargar las especialidades.');
     }
   };
 
@@ -35,7 +36,7 @@ export default function DoctorModal({ open, onClose, doctor, onRefresh }) {
 
   const handleSave = async () => {
     if (!formData.name || !formData.specialtyId) {
-      alert("Por favor, completa todos los campos.");
+      notify('Por favor, completa todos los campos.', 'warning');
       return;
     }
 
@@ -45,8 +46,7 @@ export default function DoctorModal({ open, onClose, doctor, onRefresh }) {
       onRefresh(); 
       onClose();   
     } catch (error) {
-      console.error("Error al actualizar el doctor:", error);
-      alert("Hubo un error al actualizar los datos.");
+      notifyError(error, 'Hubo un error al actualizar los datos.');
     }
   };
 

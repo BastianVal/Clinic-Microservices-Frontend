@@ -1,6 +1,7 @@
 import { useState, useContext } from 'react';
 import { Box, Typography, Paper, Button, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, CircularProgress } from '@mui/material';
 import api from '../services/api';
+import { notifyError } from '../services/notifications';
 import PatientModal from '../components/PatientModal';
 import ConfirmDeleteModal from '../components/ConfirmDeleteModal';
 import { AuthContext } from '../context/AuthContext';
@@ -38,8 +39,7 @@ export default function PatientManagement() {
       setPatientToDelete(null);
     },
     onError: (error) => {
-      console.error("Error al eliminar:", error);
-      alert("No se pudo eliminar al paciente. Es posible que tenga citas asignadas.");
+      notifyError(error, 'No se pudo eliminar al paciente. Es posible que tenga citas asignadas.');
     }
   });
 

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Box, Typography, Paper, Button, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, CircularProgress } from '@mui/material';
 import api from '../services/api';
+import { notifyError } from '../services/notifications';
 import RoomModal from '../components/RoomModal';
 import ConfirmDeleteModal from '../components/ConfirmDeleteModal';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -51,8 +52,7 @@ export default function RoomManagement() {
       setRoomToDelete(null);
     },
     onError: (error) => {
-      console.error("Error al eliminar:", error);
-      alert("No se pudo borrar el room. Es posible que tenga citas asignadas.");
+      notifyError(error, 'No se pudo eliminar el consultorio. Es posible que tenga citas asignadas.');
     }
   });
 

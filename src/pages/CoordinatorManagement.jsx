@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Box, Typography, Paper, Button, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, CircularProgress } from '@mui/material';
 import api from '../services/api';
+import { notifyError } from '../services/notifications';
 import CoordinatorModal from '../components/CoordinatorModal';
 import ConfirmDeleteModal from '../components/ConfirmDeleteModal'; // ¡Reciclando ando!
 import ConfirmActivateModal from '../components/ConfirmActivateModal'
@@ -46,8 +47,7 @@ export default function CoordinatorManagement() {
       setCoordinatorToDelete(null);
     },
     onError: (error) => {
-      console.error("Error al eliminar:", error);
-      alert("No se pudo deshabilitar al doctor. Es posible que tenga citas asignadas.");
+      notifyError(error, 'No se pudo deshabilitar al coordinador.');
     }
   });
 
@@ -63,8 +63,7 @@ export default function CoordinatorManagement() {
       setCoordinatorToActivate(null);
     },
     onError: (error) => {
-      console.error("Error al activar:", error);
-      alert("No se pudo activar al coordinator.");
+      notifyError(error, 'No se pudo activar al coordinador.');
     }
   });
 

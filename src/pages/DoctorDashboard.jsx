@@ -4,6 +4,7 @@ import { Calendar, dateFnsLocalizer, Views } from 'react-big-calendar';
 import { format, parse, startOfWeek, getDay } from 'date-fns';
 import { es } from 'date-fns/locale';
 import api from '../services/api';
+import { notifyError } from '../services/notifications';
 // import { AuthContext } from '../context/AuthContext'; // Lo usaremos para saber quién es el doctor
 
 import 'react-big-calendar/lib/css/react-big-calendar.css';
@@ -80,7 +81,7 @@ export default function DoctorDashboard() {
       setEvents(formattedEvents);
 
     } catch (error) {
-      console.error("Error cargando las citas:", error);
+      notifyError(error, 'No se pudieron cargar las citas.');
     }
   };
 

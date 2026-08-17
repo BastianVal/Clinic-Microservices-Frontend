@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Box, Typography, Paper, Button, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, CircularProgress } from '@mui/material';
 import api from '../services/api';
+import { notifyError } from '../services/notifications';
 import SpecialtyModal from '../components/SpecialtyModal';
 import ConfirmDeleteModal from '../components/ConfirmDeleteModal';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -35,8 +36,7 @@ export default function SpecialtyManagement() {
       setSpecialtyToDelete(null);
     },
     onError: (error) => {
-      console.error("Error al eliminar:", error);
-      alert("No se pudo eliminar la especialidad. Es posible que tenga citas asignadas.");
+      notifyError(error, 'No se pudo eliminar la especialidad. Es posible que tenga doctores asignados.');
     }
   });
 
