@@ -1,6 +1,6 @@
 import { Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions, Button } from '@mui/material';
 
-export default function ConfirmDeleteModal({ open, onClose, onConfirm, title, message }) {
+export default function ConfirmDeleteModal({ open, onClose, onConfirm, title, message, confirmLabel = 'Eliminar' }) {
   return (
     <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth>
       <DialogTitle sx={{ color: '#d32f2f', fontWeight: 'bold' }}>
@@ -14,7 +14,7 @@ export default function ConfirmDeleteModal({ open, onClose, onConfirm, title, me
       <DialogActions sx={{ p: 2 }}>
         <Button onClick={onClose} color="inherit">Cancelar</Button>
         <Button onClick={onConfirm} color="error" variant="contained">
-          Eliminar
+          {confirmLabel}
         </Button>
       </DialogActions>
     </Dialog>

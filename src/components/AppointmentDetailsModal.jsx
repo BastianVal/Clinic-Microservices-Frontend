@@ -3,12 +3,14 @@ import { Dialog, DialogTitle, DialogContent, DialogActions, Button, Typography, 
 import { format } from 'date-fns';
 import api from '../services/api';
 import { notifyError } from '../services/notifications';
+import ConfirmDeleteModal from './ConfirmDeleteModal';
 
 export default function AppointmentDetailsModal({ open, onClose, appointment, onRefresh }) {
   const [isEditing, setIsEditing] = useState(false);
   const [doctors, setDoctors] = useState([]);
   const [rooms, setRooms] = useState([]); 
   const [patients, setPatients] = useState([]); // <-- NUEVO: Estado para pacientes
+  const [isCancelConfirmOpen, setIsCancelConfirmOpen] = useState(false);
 
   const [formData, setFormData] = useState({
     patientId: '', // <-- NUEVO: Agregamos patientId
@@ -71,10 +73,9 @@ export default function AppointmentDetailsModal({ open, onClose, appointment, on
   };
 
   const handleDelete = async () => {
-    if (!window.confirm("¿Estás seguro de cancelar esta cita? Esta acción no se puede deshacer.")) return;
-    
     try {
       await api.delete(`/appointment/${appointment.id}`);
+      setIsCancelConfirmOpen(false);
       onRefresh();
       onClose();
     } catch (error) {
@@ -85,6 +86,7 @@ export default function AppointmentDetailsModal({ open, onClose, appointment, on
   if (!appointment) return null;
 
   return (
+    <>
     <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
       <DialogTitle sx={{ backgroundColor: isEditing ? '#fff3e0' : 'transparent' }}>
         {isEditing ? 'Editar Cita' : 'Detalles de la Cita'}
@@ -173,7 +175,7 @@ export default function AppointmentDetailsModal({ open, onClose, appointment, on
       <DialogActions sx={{ p: 2 }}>
         {!isEditing ? (
           <>
-            <Button onClick={handleDelete} color="error" sx={{ mr: 'auto' }}>Cancelar Cita</Button>
+            <Button onClick={() => setIsCancelConfirmOpen(true)} color="error" sx={{ mr: 'auto' }}>Cancelar Cita</Button>
             <Button onClick={onClose} color="inherit">Cerrar</Button>
             <Button onClick={() => setIsEditing(true)} color="primary" variant="contained">Editar</Button>
           </>
@@ -185,5 +187,21 @@ export default function AppointmentDetailsModal({ open, onClose, appointment, on
         )}
       </DialogActions>
     </Dialog>
+
+    <ConfirmDeleteModal
+      open={isCancelConfirmOpen}
+      onClose={() => setIsCancelConfirmOpen(false)}
+      onConfirm={handleDelete}
+      title="Cancelar Cita"
+      confirmLabel="Cancelar cita"
+      message={
+        <>
+          ¿Estás seguro de que deseas cancelar esta cita?
+          <br /><br />
+          Esta acción no se puede deshacer.
+        </>
+      }
+    />
+    </>
   );
 }
